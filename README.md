@@ -35,19 +35,35 @@ Every further keystroke in the composer restarts the scene from the first line.
 
 ## Quick install
 
-The plugin is a DSH bundle: a package whose `package.json` declares `dsh.bundle.patch`. Install the directory from a local checkout.
+The plugin is a DSH bundle: a package whose `package.json` declares `dsh.bundle.patch`. Installing it adds the package to your profile and registers the bundle layer, so the card appears the next time the client boots.
 
-```text
-Plugins → Add plugin → pick this directory
-```
-
-Or from a shell, with the Harness running:
+### From GitHub (recommended)
 
 ```bash
-dsh plugin install /path/to/dsh-prediction-card
+dsh plugin --profile <profile> add github:bilixxb/dsh-prediction-card
 ```
 
-If your profile lists bundles rather than individual plugins, add the package to the profile's `dsh.profile.bundles` list and let the profile install it.
+`<profile>` is the profile that owns your client — for example the profile `dsh web` boots, or the profile named in `$DSH_PROFILE`. The command forwards its remaining arguments to pnpm inside the profile directory, so any pnpm spec works: a tag (`github:bilixxb/dsh-prediction-card#v1.0.0`), a commit, or a tarball URL.
+
+### From a local checkout
+
+```bash
+dsh plugin --profile <profile> add /path/to/dsh-prediction-card
+```
+
+Use the directory itself rather than a `file:` spec if you want pnpm to link it, so edits to `client.js` are picked up on the next client reload.
+
+### From the Desktop app
+
+```text
+Plugins → Add plugin → pick the plugin directory
+```
+
+The Desktop application manages its own reserved `desktop` profile; a shell `dsh plugin --profile desktop` is rejected by design, so use the Plugins page there.
+
+### Confirm the install
+
+Reopen or reload the client, then check that the bundle is listed under Plugins. The row title comes from `locale/en.json` (`Prediction card`) or `locale/zh.json` (`预测卡`), depending on your UI language.
 
 ## Quick start
 

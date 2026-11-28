@@ -35,19 +35,35 @@
 
 ## 快速安装
 
-本插件是一个 DSH bundle：`package.json` 里声明 `dsh.bundle.patch` 的包。从本地目录安装即可。
+本插件是一个 DSH bundle：`package.json` 里声明了 `dsh.bundle.patch`。安装会把包写进你的 profile，并把它注册为 bundle 层，下次客户端启动时卡片就会生效。
 
-```text
-插件 → 添加插件 → 选择本目录
-```
-
-或在 Harness 运行中从命令行安装：
+### 从 GitHub 安装（推荐）
 
 ```bash
-dsh plugin install /path/to/dsh-prediction-card
+dsh plugin --profile <profile> add github:bilixxb/dsh-prediction-card
 ```
 
-如果你的 profile 用 bundle 列表管理，把该包加进 profile 的 `dsh.profile.bundles` 列表，交给 profile 安装。
+`<profile>` 填拥有你客户端的那份 profile——比如 `dsh web` 启动用的那份，或者 `$DSH_PROFILE` 里的名字。该命令把剩余参数原样转给 profile 目录里的 pnpm，所以任何 pnpm spec 都能用：标签（`github:bilixxb/dsh-prediction-card#v1.0.0`）、某个 commit，或者 tarball 地址。
+
+### 从本地目录安装
+
+```bash
+dsh plugin --profile <profile> add /path/to/dsh-prediction-card
+```
+
+想让 pnpm 建立链接、从而改完 `client.js` 下次刷新就生效，就直接给目录路径，不要用 `file:` 前缀。
+
+### 在桌面端安装
+
+```text
+插件 → 添加插件 → 选择插件目录
+```
+
+桌面版自己管理保留的 `desktop` profile，命令行执行 `dsh plugin --profile desktop` 会被明确拒绝，所以在桌面端请走插件页。
+
+### 确认安装成功
+
+重新打开或刷新客户端，确认插件页里列出了这个 bundle。行标题取 `locale/en.json` 的 `Prediction card` 或 `locale/zh.json` 的「预测卡」，取决于界面语言。
 
 ## 快速开始
 

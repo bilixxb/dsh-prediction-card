@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "预测卡",
+    "description": "在输入框上方显示一条虚构的「预测未来」回复：草稿在问预测类问题时触发，且当前模型的推理等级处于最高档。用中文或拼音输入问题；DeepSeek 模型显示为「DeepSeek V100.1 Pro - Balaenoptera Musculus」。GPT 与 Claude 的分支需要模型名带对应字样，多数配置选不到，所以在问题后面补一个家族词即可用任意模型预览：加 claude 显示 Fable 8 - Cent，加 gpt 显示 GPT 10 Eternality。"
+  }
+}

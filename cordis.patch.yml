@@ -1,0 +1,6 @@
+# Bundle patch for dsh-prediction-card: one Client row named after the package.
+
+- insert:
+    - id: prediction-card
+      name: '@local/dsh-prediction-card'
+      config: {}

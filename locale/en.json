@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Prediction card",
+    "description": "Shows a fictional prediction reply above the composer when the draft asks for a prediction and the selected model runs at its highest reasoning effort. Type the question in Chinese or pinyin; with a DeepSeek model the card reads \"DeepSeek V100.1 Pro - Balaenoptera Musculus\". The GPT and Claude scenes need a model whose name carries those words, which most profiles cannot select, so appending the family word to the question previews them on any model: add \"claude\" for Fable 8 - Cent, \"gpt\" for GPT 10 Eternality."
+  }
+}
